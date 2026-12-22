@@ -164,6 +164,25 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
  .quick-nav{gap:6px}.quick-nav a{min-width:0;font-size:12px;padding:10px 6px}
 }
 
+.mobile-weight{display:none}
+@media(max-width:760px){
+ .table-card tbody tr.product-row{margin-bottom:8px}
+ .product-row td.product-name{padding:9px 5px 9px 10px;align-content:center;font-size:15px}
+ .product-row td:nth-child(4){padding:9px 10px 9px 4px;font-size:17px;align-content:center}
+ .product-row td:nth-child(4)::before{display:none}
+ .product-row td:nth-child(4) .mobile-weight{display:inline;color:#ccc;font-size:11px;font-weight:400;white-space:nowrap}
+ .product-row td:nth-child(3),.product-row td:nth-child(5){display:none}
+ .product-row td:nth-child(2){border-bottom:0;padding:9px 10px}
+ .product-row .video-button{margin-top:5px}
+}
+
+.product-icon{display:none}
+@media(max-width:760px){
+ .product-title{display:flex;align-items:center;gap:6px;min-width:0}
+ .product-icon{display:block;width:24px;height:24px;flex:0 0 24px;color:#efc36d}
+ .product-title-text{min-width:0;overflow-wrap:anywhere}
+ @media(max-width:360px){.product-icon{width:20px;height:20px;flex-basis:20px}.product-title{gap:4px}}
+}
 </style>
 </head>
 <body>
@@ -223,7 +242,30 @@ const categoryTables={promo:document.getElementById("promoTable"),winter:documen
 function categoryOf(value){const v=normalizeHeader(value).replace(/[\s_\-/]+/g,"");if(["promo","promocio","promotii","akcio","akciok"].includes(v))return "promo";if(["osztel","oszitel","toamnaiarna","winter","autumnwinter"].includes(v))return "winter";if(["tavasznyar","tavaszinyari","primavaravara","summer","springsummer"].includes(v))return "summer";return ""}
 function priceNumber(value){const raw=String(value??"").replace(/\s/g,"").replace(/[^0-9,.-]/g,"");if(!raw)return NaN;const comma=raw.lastIndexOf(","),dot=raw.lastIndexOf(".");if(comma>=0&&dot>=0)return Number(raw.replace(comma>dot?/\./g:/,/g,"").replace(",","."));if(comma>=0)return Number(raw.replace(",","."));return Number(raw)}
 function youtubeId(value){try{const url=new URL(String(value||"").trim());if(url.protocol!=="https:")return "";let id="";const host=url.hostname.toLowerCase();if(host==="youtu.be"||host==="www.youtu.be")id=url.pathname.split("/")[1]||"";else if(["youtube.com","www.youtube.com","m.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].includes(host)){const parts=url.pathname.split("/").filter(Boolean);if(parts[0]==="watch")id=url.searchParams.get("v")||"";else if(["shorts","embed","live"].includes(parts[0]))id=parts[1]||""}return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:""}catch{return ""}}
-function renderRows(items){Object.values(categoryTables).forEach(table=>table.innerHTML="");let missingCategory=0;items.filter(item=>isActive(getValue(item,["aktiv","active"]))).forEach(item=>{const termek=getValue(item,["ro produs","produs"]),leiras=getValue(item,["ro descriere","descriere"]),arBala=getValue(item,["preț/balot","pret/balot","preț balot","pret balot"]),arKg=getValue(item,["preț/kg","pret/kg","preț kg","pret kg"]),oldPrice=getValue(item,["régi ár ron","regi ar ron"]);if(!termek&&!leiras)return;const kg=getValue(item,["kg"]),category=categoryOf(getValue(item,["kategoria","kategória","category"]));if(!category){missingCategory++;return}const promo=category==="promo",old=priceNumber(oldPrice),current=priceNumber(arBala),validDiscount=promo&&Number.isFinite(old)&&Number.isFinite(current)&&old>current&&current>=0,percentage=validDiscount?Math.round((old-current)/old*100):0;const video=youtubeId(getValue(item,["video","videó","youtube","video url"]));const tr=document.createElement("tr");tr.className="product-row"+(promo?" promo-row":"");tr.dataset.search=`${termek} ${leiras}`.toLocaleLowerCase();tr.innerHTML=`<td data-label="Produs" class="product-name">${escapeHTML(termek)}${promo?'<span class="promo-tag">PROMO</span>':''}${video?`<button class="video-button" type="button" data-video-id="${video}" aria-label="Vezi video pentru ${escapeHTML(termek)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> VEZI VIDEO</button>`:""}</td><td data-label="Descriere">${escapeHTML(leiras)}</td><td data-label="Kg">${escapeHTML(kg)}</td><td data-label="Preț/balot" class="price ${promo?'promo-price':''}">${validDiscount?`<span class="old-price">${escapeHTML(oldPrice)} RON</span>`:""}${escapeHTML(arBala)}${validDiscount?`<span class="discount">−${percentage}%</span>`:""}</td><td data-label="Preț/kg" class="price">${escapeHTML(arKg)}</td>`;categoryTables[category].appendChild(tr)});window.missingCategory=missingCategory;
+function clothingIcon(name,description){
+ const n=normalizeHeader(name), d=normalizeHeader(description);
+ const rules=[
+ [/halat|bathrobe/, 'M10 3L4 6 1 17 6 19 9 12 7 29H25L23 12 26 19 31 17 28 6 22 3 16 13Z M9 20H23 M16 20V29'],
+ [/pantalon|blugi|jeans|colant|bermud|shorts|capri/, 'M8 3H24L26 29H18L16 13 14 29H6Z M8 7H24 M16 7V13'],
+ [/fusta/, 'M11 3H21L28 28H4Z M10 7H22 M13 9L10 26 M19 9L22 26'],
+ [/rochie|sarafan|dress/, 'M11 3L7 6 11 14 4 29H28L21 14 25 6 21 3 M11 3Q16 10 21 3 M11 14H21'],
+ [/camasa|camasi|shirt(?!.*t-shirt)/, 'M11 3L4 7 1 18 7 20 10 12V29H22V12L25 20 31 18 28 7 21 3 M11 3L10 9 16 6 22 9 21 3 M16 6V29 M18 14H21V18H18Z'],
+ [/hanorac|gluga|hood/, 'M10 8Q10 1 16 1Q22 1 22 8L28 11 31 22 25 24 22 16V30H10V16L7 24 1 22 4 11Z M10 8Q16 15 22 8 M12 24H20'],
+ [/vesta|vest/, 'M11 3L5 6 9 14V29H23V14L27 6 21 3 16 10Z M16 10V29 M11 20H14 M18 20H21'],
+ [/geaca|jachet|palton|anorac|sacou|cojoc/, 'M11 3L4 7 1 19 7 21 10 13V29H22V13L25 21 31 19 28 7 21 3 M11 3L16 10 21 3 M16 10V29 M11 21H14 M18 21H21'],
+ [/pantof|incalt|adidasi|ghete|cizme/, 'M3 5H12L14 17 24 20Q30 20 30 27H2V18Z M2 24H30'],
+ [/soset|ciorap/, 'M9 2H21V19L12 29Q3 32 2 24L9 17Z M9 6H21'],
+ [/caciul|sapca|palarie/, 'M5 21V15Q5 3 16 3Q27 3 27 15V21 M3 21H29V27H3Z M16 3V21'],
+ [/geanta|poset|rucsac/, 'M5 10H27L29 29H3Z M11 10V6Q16 0 21 6V10'],
+ [/tricou|maieu|polo|top/, 'M11 3L4 7 1 13 8 17 10 12V29H22V12L24 17 31 13 28 7 21 3 M11 3Q16 10 21 3'],
+ [/mix|set|costum|trening(?!.*bluz)/, 'M4 3H13L16 7 19 3H28L31 12 25 15 23 10V18H9V10L7 15 1 12Z M10 21H22L24 30H18L16 24 14 30H8Z'],
+ [/bluz|pulover|polar|cardigan|sweater/, 'M11 3L4 7 1 18 7 20 10 12V29H22V12L25 20 31 18 28 7 21 3 M11 3Q16 10 21 3 M10 26H22 M3 16L8 18 M24 18L29 16']
+ ];
+ const match=rules.find(([r])=>r.test(n))||rules.find(([r])=>r.test(d));
+ const path=match?match[1]:'M11 3L4 7 1 13 8 17 10 12V29H22V12L24 17 31 13 28 7 21 3 M11 3Q16 10 21 3';
+ return `<svg class="product-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
+}
+function renderRows(items){Object.values(categoryTables).forEach(table=>table.innerHTML="");let missingCategory=0;items.filter(item=>isActive(getValue(item,["aktiv","active"]))).forEach(item=>{const termek=getValue(item,["ro produs","produs"]),leiras=getValue(item,["ro descriere","descriere"]),arBala=getValue(item,["preț/balot","pret/balot","preț balot","pret balot"]),arKg=getValue(item,["preț/kg","pret/kg","preț kg","pret kg"]),oldPrice=getValue(item,["régi ár ron","regi ar ron"]);if(!termek&&!leiras)return;const kg=getValue(item,["kg"]),category=categoryOf(getValue(item,["kategoria","kategória","category"]));if(!category){missingCategory++;return}const promo=category==="promo",old=priceNumber(oldPrice),current=priceNumber(arBala),validDiscount=promo&&Number.isFinite(old)&&Number.isFinite(current)&&old>current&&current>=0,percentage=validDiscount?Math.round((old-current)/old*100):0;const video=youtubeId(getValue(item,["video","videó","youtube","video url"]));const tr=document.createElement("tr");tr.className="product-row"+(promo?" promo-row":"");tr.dataset.search=`${termek} ${leiras}`.toLocaleLowerCase();tr.innerHTML=`<td data-label="Produs" class="product-name"><span class="product-title">${clothingIcon(termek,leiras)}<span class="product-title-text">${escapeHTML(termek)}</span></span>${promo?'<span class="promo-tag">PROMO</span>':''}${video?`<button class="video-button" type="button" data-video-id="${video}" aria-label="Vezi video pentru ${escapeHTML(termek)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> VEZI VIDEO</button>`:""}</td><td data-label="Descriere">${escapeHTML(leiras)}</td><td data-label="Kg">${escapeHTML(kg)}</td><td data-label="Preț/balot" class="price ${promo?'promo-price':''}">${validDiscount?`<span class="old-price">${escapeHTML(oldPrice)} RON</span>`:""}${escapeHTML(arBala)}${kg?`<span class="mobile-weight"> (${escapeHTML(kg)} kg)</span>`:""}${validDiscount?`<span class="discount">−${percentage}%</span>`:""}</td><td data-label="Preț/kg" class="price">${escapeHTML(arKg)}</td>`;categoryTables[category].appendChild(tr)});window.missingCategory=missingCategory;
 const rank={winter:Infinity,summer:Infinity};
 items.filter(item=>isActive(getValue(item,["aktiv","active"]))).forEach((item,i)=>{
   const k=categoryOf(getValue(item,["kategoria","kategória","category"]));
