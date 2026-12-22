@@ -254,6 +254,15 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
 .simple-footer .notice{font-size:12px;font-weight:400;text-align:left;line-height:1.45;margin:12px 0;padding:10px 12px}
 }
 </style>
+<style id="video-viewport-fix">
+#videoModal{box-sizing:border-box;position:fixed;inset:auto;top:var(--vv-top,0px);left:var(--vv-left,0px);width:var(--vv-width,100%);height:100vh;height:var(--vv-height,100dvh);padding:12px; padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;z-index:99999;}
+#videoModal[hidden]{display:none!important}
+#videoModal .video-dialog{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(100%,480px);max-height:100%;margin:auto;}
+#videoModal .video-close{position:static;align-self:flex-end;flex:none;min-width:44px;min-height:44px;margin:0;padding:6px 12px;}
+#videoModal :is(.video-frame,.video-frame-wrap){flex:none;width:min(100%,480px,calc(max(0px,var(--vv-height,100dvh) - 132px) * 0.5625));height:auto;max-height:none;aspect-ratio:9/16;}
+#videoModal iframe{display:block;width:100%;height:100%;}
+#videoModal :is(.video-fallback,.video-external){flex:none;margin:0;text-align:center;line-height:1.4;}
+</style>
 </head>
 <body>
 <main class="page">
@@ -377,8 +386,8 @@ applySearch()}
 function applySearch(){const query=searchInput.value.toLocaleLowerCase().trim();let total=0;Object.entries(categoryTables).forEach(([category,table])=>{let visible=0;table.querySelectorAll(".product-row").forEach(row=>{const matches=row.dataset.search.includes(query);row.hidden=!matches;if(matches)visible++});document.getElementById(category+"Section").hidden=visible===0;document.getElementById("nav-"+category).hidden=visible===0;total+=visible});statusBox.style.display=total||!window.missingCategory?(total?"none":"block"):"block";if(total){statusBox.textContent=window.missingCategory?("Atenție: "+window.missingCategory+" produse active nu au categoria completată corect."):"";statusBox.style.display=window.missingCategory?"block":"none"}else{statusBox.textContent="Nu există produse afișabile. Verificați coloana Kategoria sau căutarea."}}
 async function loadPrices(){try{const response=await fetch(CSV_URL+"?v="+Date.now());if(!response.ok)throw new Error("Nu se poate încărca prices.csv. Status: "+response.status);const csvText=await response.text();const parsed=parseCSV(csvText);if(!parsed.length||parsed.length<2)throw new Error("prices.csv este gol sau nu are rânduri de date.");const headers=parsed[0].map(normalizeHeader);const dataRows=parsed.slice(1);const items=dataRows.map(row=>{const item={};headers.forEach((header,index)=>{item[header]=(row[index]||"").trim()});return item});renderRows(items)}catch(error){console.error(error);statusBox.style.display="block";statusBox.textContent="Lista de prețuri nu s-a putut încărca. Verificați dacă fișierul prices.csv există lângă index.html."}}
 const modal=document.getElementById("videoModal"),frame=document.getElementById("videoFrame"),external=document.getElementById("videoExternal"),closeButton=document.getElementById("closeVideo");let lastFocus=null;
-function openVideo(id){lastFocus=document.activeElement;external.href="https://www.youtube.com/watch?v="+id;frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";modal.hidden=false;document.body.style.overflow="hidden";closeButton.focus()}
-function closeVideo(){modal.hidden=true;frame.removeAttribute("src");document.body.style.overflow="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
+function openVideo(id){lastFocus=document.activeElement;external.href="https://www.youtube.com/watch?v="+id;frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";modal.hidden=false;document.body.style.overflow="hidden";closeButton.focus({preventScroll:true})}
+function closeVideo(){modal.hidden=true;frame.removeAttribute("src");document.body.style.overflow="";if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
 document.addEventListener("click",event=>{const button=event.target.closest(".video-button");if(button){openVideo(button.dataset.videoId);return}if(event.target===modal||event.target===closeButton)closeVideo()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!modal.hidden)closeVideo();if(event.key==="Tab"&&!modal.hidden){const focusables=[closeButton,external],first=focusables[0],last=focusables[1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
 searchInput.addEventListener("input",applySearch);
@@ -386,6 +395,9 @@ loadPrices();
 </script>
 <script>
 (()=>{const nav=document.querySelector('.quick-nav');if(!nav)return;const links=[...nav.querySelectorAll('a[href^="#"]')];function mark(){const hash=location.hash;const selected=links.find(a=>a.getAttribute('href')===hash)||links[0];links.forEach(a=>{if(a===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!links.includes(a))return;links.forEach(l=>{if(l===a)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})});window.addEventListener('hashchange',mark);mark()})();
+</script>
+<script>
+(()=>{const modal=document.getElementById('videoModal');const root=document.documentElement;let saved=null;function fit(){const v=window.visualViewport;modal.style.setProperty('--vv-height',(v?v.height:window.innerHeight)+'px');modal.style.setProperty('--vv-width',(v?v.width:window.innerWidth)+'px');modal.style.setProperty('--vv-top',(v?v.offsetTop:0)+'px');modal.style.setProperty('--vv-left',(v?v.offsetLeft:0)+'px');}function sync(){if(!modal.hidden){fit();if(!saved){const b=document.body;saved={x:window.scrollX,y:window.scrollY,position:b.style.position,top:b.style.top,left:b.style.left,width:b.style.width,rootOverflow:root.style.overflow};b.style.position='fixed';b.style.top=-saved.y+'px';b.style.left=-saved.x+'px';b.style.width='100%';root.style.overflow='hidden';}}else if(saved){const s=saved;saved=null;Object.assign(document.body.style,{position:s.position,top:s.top,left:s.left,width:s.width});root.style.overflow=s.rootOverflow;window.scrollTo(s.x,s.y);}}new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);window.visualViewport?.addEventListener('scroll',fit);fit();})();
 </script>
 </body>
 </html>
