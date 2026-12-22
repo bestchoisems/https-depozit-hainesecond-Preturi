@@ -209,6 +209,14 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
  .product-row td:nth-child(2){font-size:15px}
  .product-row .video-button{font-size:12px}
 }
+
+/* Mobile card finishing */
+@media(max-width:760px){
+ .table-card tbody tr.product-row{border-bottom:2px solid #d3a44e}
+ .product-row td.product-name,.product-row td:nth-child(4){border-bottom:0}
+ .product-row .video-button,.product-row td.product-name .video-button{background:#e8d6b5;color:#69440e;border:1px solid #b28a47;box-shadow:none;padding:6px 10px;font-size:12px;font-weight:800}
+ .product-row td.product-name .video-button:hover,.product-row .video-button:focus-visible{background:#dfc79c;color:#57380b}
+}
 </style>
 </head>
 <body>
