@@ -217,6 +217,24 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
  .product-row .video-button,.product-row td.product-name .video-button{background:#e8d6b5;color:#69440e;border:1px solid #b28a47;box-shadow:none;padding:6px 10px;font-size:12px;font-weight:800}
  .product-row td.product-name .video-button:hover,.product-row .video-button:focus-visible{background:#dfc79c;color:#57380b}
 }
+
+/* Compact mobile price-list introduction */
+@media(max-width:760px){
+ .hero{padding:16px 18px!important;min-height:0!important;margin-bottom:12px!important}
+ .hero h1{font-size:28px;line-height:1.12;margin:0 0 5px}
+ .hero p{font-size:15px;line-height:1.3;margin:5px 0 0}
+ .hero .kicker{font-size:11px;margin-bottom:5px}
+ .hero .badge{font-size:12px;padding:4px 9px;margin-top:8px}
+ .notice{margin:10px 0;padding:10px 13px}
+ .actions{margin:10px 0}
+ .pdf-button,.pdf-download .button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;background:#f4ecdf!important;color:#69440e!important;border:1px solid #b28a47!important;box-shadow:none!important;padding:10px 12px!important;font-size:15px;text-align:center;border-radius:12px}
+ .pdf-download{margin:10px 0}
+ .search{padding:11px 12px}
+ .quick-nav{display:flex;flex-wrap:nowrap;gap:6px;margin:12px 0}
+ .quick-nav a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;background:#f4ecdf;color:#69440e;border:1px solid #b28a47;padding:10px 4px;font-size:12px;line-height:1.3;text-align:center;border-radius:10px}
+ .quick-nav a:hover,.quick-nav a:focus-visible,.quick-nav a[aria-current="location"]{background:#e2c58f;color:#49300b}
+ .product-row .promo-tag{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -347,6 +365,9 @@ document.addEventListener("click",event=>{const button=event.target.closest(".vi
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!modal.hidden)closeVideo();if(event.key==="Tab"&&!modal.hidden){const focusables=[closeButton,external],first=focusables[0],last=focusables[1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
 searchInput.addEventListener("input",applySearch);
 loadPrices();
+</script>
+<script>
+(()=>{const nav=document.querySelector('.quick-nav');if(!nav)return;const links=[...nav.querySelectorAll('a[href^="#"]')];function mark(){const hash=location.hash;const selected=links.find(a=>a.getAttribute('href')===hash)||links[0];links.forEach(a=>{if(a===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!links.includes(a))return;links.forEach(l=>{if(l===a)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')})});window.addEventListener('hashchange',mark);mark()})();
 </script>
 </body>
 </html>
