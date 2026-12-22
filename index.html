@@ -236,6 +236,18 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
  .product-row .promo-tag{display:none!important}
 }
 </style>
+
+<style>
+.quick-nav .category-symbol{display:none}
+@media(max-width:760px){
+.quick-nav{gap:7px;margin:14px 0 18px}
+.quick-nav a{flex-direction:column;gap:5px;min-height:76px;padding:8px 3px;font-size:15px;font-weight:800;line-height:1.15;background:linear-gradient(180deg,#fff8eb,#f0e2c9);border:1px solid #b28a47;box-shadow:0 2px 4px #76531b19}
+.quick-nav .category-symbol{display:block;font-size:24px;line-height:1.15}
+.quick-nav a[aria-current="location"]{background:#e2c58f;border-color:#94671c;box-shadow:inset 0 -3px 0 #a67a30,0 2px 5px #76531b26}
+.quick-nav a[hidden]{display:none}
+.simple-footer .notice{font-size:12px;font-weight:400;text-align:left;line-height:1.45;margin:12px 0;padding:10px 12px}
+}
+</style>
 </head>
 <body>
 <main class="page">
@@ -250,15 +262,15 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
 </nav>
 
 <section class="hero">
-<div class="brand"><div><h1 class="brand-title">Listă de prețuri</h1><p class="brand-subtitle">Haine second hand en-gros</p></div><div class="badge">Prețuri actualizate</div></div>
+<div class="brand"><div><h1 class="brand-title">Listă de prețuri</h1><p class="brand-subtitle">Haine second hand en-gros</p></div></div>
 </section>
-<section class="notice">Prețurile sunt informative, iar stocul și prețurile pot suferi modificări.</section>
+
 <section class="actions"><a class="pdf-button" href="Listadepret2026.pdf" target="_blank" rel="noopener">📄 Descarcă lista de prețuri (PDF)</a><div class="search-wrap"><input id="searchInput" class="search" type="search" placeholder="🔍 Caută produs sau descriere..."></div></section>
 <div id="status" class="message">Se încarcă lista de prețuri...</div>
 <nav class="quick-nav" aria-label="Navigare rapidă">
-<a id="nav-promo" href="#promoSection">Promoții</a>
-<a id="nav-winter" href="#winterSection">🍂 Toamnă / Iarnă</a>
-<a id="nav-summer" href="#summerSection">☀️ Primăvară / Vară</a>
+<a id="nav-promo" href="#promoSection"><span class="category-symbol" aria-hidden="true">🔥</span><span>Promoții</span></a>
+<a id="nav-winter" href="#winterSection"><span class="category-symbol" aria-hidden="true">🍂</span><span>Toamnă / Iarnă</span></a>
+<a id="nav-summer" href="#summerSection"><span class="category-symbol" aria-hidden="true">☀️</span><span>Primăvară / Vară</span></a>
 </nav>
 <section id="promoSection" class="category-section" hidden>
 <h2 class="category-heading promo-heading">🔥 PROMOȚII</h2>
@@ -272,7 +284,7 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
 <h2 class="category-heading">☀️ ARTICOLE DE PRIMĂVARĂ / VARĂ</h2>
 <div class="table-card"><table aria-label="☀️ ARTICOLE DE PRIMĂVARĂ / VARĂ"><thead><tr><th>Produs</th><th>Descriere</th><th>Kg</th><th>Preț/balot</th><th>Preț/kg</th></tr></thead><tbody id="summerTable"></tbody></table></div>
 </section>
-<div class="simple-footer">Scanați codul QR pentru lista de prețuri actualizată.</div>
+<div class="simple-footer"><section class="notice">Prețurile sunt informative, iar stocul și prețurile pot suferi modificări.</section><div>Scanați codul QR pentru lista de prețuri actualizată.</div></div>
 </main>
 <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-label="Video produs" hidden>
 <div class="video-dialog">
