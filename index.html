@@ -188,6 +188,27 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
  .product-row td:nth-child(4){align-content:start;line-height:24px}
  .product-row .product-title{min-height:24px}
 }
+
+/* Champagne mobile palette */
+@media(max-width:760px){
+ .product-row td.product-name,.product-row td:nth-child(4){background:#f4ecdf;color:#28241e;border-bottom-color:#d3a44e}
+ .product-row td:nth-child(4){color:#805619}
+ .product-row .product-icon{color:#94671c}
+ .product-row td:nth-child(4) .mobile-weight{color:#655b50}
+ .product-row td:nth-child(4) .old-price{color:#71675b}
+ .product-row td:nth-child(4) .discount{color:#a51c16}
+ .product-row td:nth-child(4).promo-price{color:#a51c16}
+ .product-row td:nth-child(2){background:#fff}
+}
+
+/* Mobile typography */
+@media(max-width:760px){
+ .product-row td.product-name{font-size:17px}
+ .product-row td:nth-child(4){font-size:19px;white-space:nowrap}
+ .product-row td:nth-child(4) .mobile-weight{font-size:13px}
+ .product-row td:nth-child(2){font-size:15px}
+ .product-row .video-button{font-size:12px}
+}
 </style>
 </head>
 <body>
