@@ -183,6 +183,11 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
  .product-title-text{min-width:0;overflow-wrap:anywhere}
  @media(max-width:360px){.product-icon{width:20px;height:20px;flex-basis:20px}.product-title{gap:4px}}
 }
+@media(max-width:760px){
+ .product-row td.product-name{align-content:start}
+ .product-row td:nth-child(4){align-content:start;line-height:24px}
+ .product-row .product-title{min-height:24px}
+}
 </style>
 </head>
 <body>
@@ -245,6 +250,11 @@ function youtubeId(value){try{const url=new URL(String(value||"").trim());if(url
 function clothingIcon(name,description){
  const n=normalizeHeader(name), d=normalizeHeader(description);
  const rules=[
+ [/tricou.*(?:golf|polo)/, 'M11 3L4 7 1 13 8 17 10 12V29H22V12L24 17 31 13 28 7 21 3 M11 3L9 10 16 6 23 10 21 3 M16 6V16 M16 10H17 M16 13H17'],
+ [/tricou.*(?:dama|femei)/, 'M11 3L4 7 1 12 7 16 10 12Q13 19 9 29H23Q19 19 22 12L25 16 31 12 28 7 21 3Q16 15 11 3Z'],
+ [/sort|pantaloni scurti/, 'M7 5H25L28 21H18L16 13 14 21H4Z M7 9H25 M16 9V13'],
+ [/rochii|rochie/, 'M11 3L7 6 11 14 4 29H28L21 14 25 6 21 3 M11 3Q16 10 21 3 M11 14H21'],
+ [/trening sintetic|mix treninguri/, 'M4 3H13L16 7 19 3H28L31 12 25 15 23 10V18H9V10L7 15 1 12Z M10 21H22L24 30H18L16 24 14 30H8Z'],
  [/pantaloni de schi cu bretele/, 'M10 2H13V9H19V2H22V10L26 30H18L16 17 14 30H6L10 10Z M10 10H22 M13 12H19V16H13Z'],
  [/pantaloni de schi/, 'M8 3H24L27 29H18L16 14 14 29H5Z M8 7H24 M7 21H14 M18 21H25'],
  [/halloween/, 'M16 2L5 12 10 12 2 29H30L22 12H27Z M12 17H13 M19 17H20 M13 22Q16 25 19 22'],
@@ -253,12 +263,12 @@ function clothingIcon(name,description){
  [/costume de baie/, 'M10 2H13V8Q16 13 19 8V2H22L24 12Q20 18 25 23L20 30 16 24 12 30 7 23Q12 18 8 12Z'],
  [/camasi de noapte/, 'M11 3L5 7 2 14 8 17 11 12 5 30H27L21 12 24 17 30 14 27 7 21 3 M11 3Q16 12 21 3 M16 8V15'],
  [/pantaloni de pijama/, 'M8 3H24L26 29H18L16 13 14 29H6Z M8 7H24 M12 10L10 27 M20 10L22 27'],
- [/colanti yoga|pantaloni 3/4/, 'M8 3H24L23 24H18L16 12 14 24H9Z M8 7H24'],
+ [/colanti yoga|pantaloni 3\/4/, 'M8 3H24L23 24H18L16 12 14 24H9Z M8 7H24'],
  [/colanti/, 'M8 3H24L22 30H18L16 13 14 30H10Z M8 7H24'],
  [/sort|pantaloni scurti/, 'M7 4H25L28 21H18L16 13 14 21H4Z M7 8H25 M16 8V13'],
  [/blugi/, 'M8 3H24L26 29H18L16 13 14 29H6Z M8 7H24 M9 8Q9 13 14 13 M23 8Q23 13 18 13 M16 7V13'],
  [/tricou golf|polo/, 'M11 3L4 7 1 13 8 17 10 12V29H22V12L24 17 31 13 28 7 21 3 M11 3L10 9 16 6 22 9 21 3 M16 6V15 M16 10H17 M16 13H17'],
- [/tricou.*l/s|tricou.*maneca lunga|tricouri.*maneca lunga/, 'M11 3L4 7 1 18 7 20 10 12V29H22V12L25 20 31 18 28 7 21 3 M11 3Q16 10 21 3 M16 7V13'],
+ [/tricou.*l\/s|tricou.*maneca lunga|tricouri.*maneca lunga/, 'M11 3L4 7 1 18 7 20 10 12V29H22V12L25 20 31 18 28 7 21 3 M11 3Q16 10 21 3 M16 7V13'],
  [/geci|geaca|softshell/, 'M11 3L4 7 1 19 7 21 10 13V29H22V13L25 21 31 19 28 7 21 3 M11 3L16 10 21 3 M16 10V29 M11 21H14 M18 21H21'],
  [/bluz.*trening|bluze sport/, 'M11 3L4 7 1 18 7 20 10 12V29H22V12L25 20 31 18 28 7 21 3 M11 3Q16 10 21 3 M16 7V29 M10 26H22'],
  [/bluze.*elegante|bluze femei poly/, 'M11 3L4 7 1 17 7 20 10 12 8 29H24L22 12 25 20 31 17 28 7 21 3 M11 3L16 12 21 3 M16 12V29'],
