@@ -263,6 +263,32 @@ td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--
 #videoModal iframe{display:block;width:100%;height:100%;}
 #videoModal :is(.video-fallback,.video-external){flex:none;margin:0;text-align:center;line-height:1.4;}
 </style>
+
+<style>
+@media(max-width:760px){
+ .product-row td.product-name .video-button{margin-top:3px;padding:4px 10px;min-height:26px;line-height:1.2}
+ .mobile-head:has(.video-btn){row-gap:3px;padding-bottom:7px}
+ .mobile-head .video-btn{padding:4px 10px;min-height:26px;line-height:1.2}
+}
+</style>
+<style id="desktop-refresh">
+@media screen and (min-width:761px){
+body{background:#f8f6f2;color:#28241e}
+.quick-nav,.category-nav{position:sticky;top:0;z-index:20;background:#f8f6f2;padding:10px 0;margin:10px 0;gap:10px}
+.quick-nav a,.category-nav a{background:#f4ecdf;color:#69440e;border:1px solid #b28a47;border-radius:10px;font-size:16px;font-weight:750;padding:12px;min-width:0}
+.quick-nav a:hover,.category-nav a:hover,.quick-nav a[aria-current="location"],.category-nav a[aria-current="location"]{background:#e2c58f;color:#49300b}
+.pdf-button,.pdf-download .button{background:#f4ecdf!important;color:#69440e!important;border:1px solid #b28a47!important;box-shadow:none!important}
+.category-section{scroll-margin-top:85px}
+.product-icon{display:inline-block;width:28px;height:28px;flex:0 0 28px;color:#94671c;vertical-align:middle}
+.video-button,.video-btn{background:#e8d6b5;color:#69440e;border:1px solid #b28a47;box-shadow:none;font-size:12px;font-weight:750;padding:7px 12px;border-radius:7px}
+.video-button:hover,.video-btn:hover{background:#dfc79c;color:#57380b}
+}
+@media screen and (min-width:761px){
+.page{max-width:1450px;padding:20px 28px}.hero{padding:24px}.actions{margin:12px 0}.quick-nav .category-symbol{display:inline;margin-right:8px}.table-card{border:1px solid #dfd4c2;border-radius:12px;box-shadow:0 3px 12px #50350c0b}
+thead{background:#f4ecdf;color:#805619}th{font-size:15px;padding:13px 18px}td{vertical-align:middle;font-size:15px;padding:12px 18px;border-bottom:1px solid #e6d9c2}
+.product-row td:nth-child(3),.product-row td:nth-child(5),.table-card th:nth-child(3),.table-card th:nth-child(5){display:none}
+.product-row td.product-name{width:37%;padding-right:135px;font-size:17px;color:#28241e}.product-title{display:inline-flex;align-items:center;gap:10px}.product-title-text{min-width:0}.product-row td:nth-child(2){color:#655b50}.product-row td:nth-child(4){width:24%;text-align:right;color:#805619;font-size:19px}.table-card th:nth-child(4){text-align:right}.product-row td:nth-child(4) .mobile-weight{display:inline;font-size:14px;color:#655b50;font-weight:400}.promo-tag{display:none}.promo-row td:nth-child(4){color:#a51c16}.promo-row .old-price,.promo-row .discount{display:inline-block;font-size:13px;margin:0 0 0 10px}.promo-row .current-price{display:block}.promo-row .old-price{display:none}.promo-row .desktop-old{display:inline-block;color:#756b5e;text-decoration:line-through;font-size:13px;font-weight:400}.product-row:nth-child(even){background:#faf7f0}.product-row:nth-child(odd){background:white}.product-row:hover{background:#f5ead6}.product-row .video-button{background:#e8d6b5;color:#69440e;border:1px solid #b28a47;font-size:12px;padding:7px 9px}.actions{position:sticky;top:0;z-index:21;background:#f8f6f2;padding:8px 0}.quick-nav{top:65px}.category-section{scroll-margin-top:140px}
+} @media(max-width:760px),print{.desktop-old{display:none!important}}</style>
 </head>
 <body>
 <main class="page">
@@ -331,7 +357,7 @@ function clothingIcon(name,description){
  [/trening sintetic|mix treninguri/, 'M4 3H13L16 7 19 3H28L31 12 25 15 23 10V18H9V10L7 15 1 12Z M10 21H22L24 30H18L16 24 14 30H8Z'],
  [/pantaloni de schi cu bretele/, 'M10 2H13V9H19V2H22V10L26 30H18L16 17 14 30H6L10 10Z M10 10H22 M13 12H19V16H13Z'],
  [/pantaloni de schi/, 'M8 3H24L27 29H18L16 14 14 29H5Z M8 7H24 M7 21H14 M18 21H25'],
- [/halloween/, 'M16 2L5 12 10 12 2 29H30L22 12H27Z M12 17H13 M19 17H20 M13 22Q16 25 19 22'],
+ [/halloween|carnaval/, 'M3 9Q9 5 16 11Q23 5 29 9L27 19Q24 25 19 20L16 17 13 20Q8 25 5 19Z M7 12Q11 10 13 15Q9 17 7 12Z M19 15Q21 10 25 12Q23 17 19 15Z M3 9L1 5 M29 9L31 5'],
  [/medical/, 'M11 3L4 7 1 14 8 18 10 13V29H22V13L24 18 31 14 28 7 21 3 16 11Z M16 14V22 M12 18H20'],
  [/haine indiene/, 'M11 2L5 6 2 19 7 21 10 12 8 30H24L22 12 25 21 30 19 27 6 21 2 M11 2L16 9 21 2 M16 9V24 M9 26H23'],
  [/costume de baie/, 'M10 2H13V8Q16 13 19 8V2H22L24 12Q20 18 25 23L20 30 16 24 12 30 7 23Q12 18 8 12Z'],
@@ -342,12 +368,13 @@ function clothingIcon(name,description){
  [/sort|pantaloni scurti/, 'M7 4H25L28 21H18L16 13 14 21H4Z M7 8H25 M16 8V13'],
  [/blugi/, 'M8 3H24L26 29H18L16 13 14 29H6Z M8 7H24 M9 8Q9 13 14 13 M23 8Q23 13 18 13 M16 7V13'],
  [/tricou golf|polo/, 'M11 3L4 7 1 13 8 17 10 12V29H22V12L24 17 31 13 28 7 21 3 M11 3L10 9 16 6 22 9 21 3 M16 6V15 M16 10H17 M16 13H17'],
- [/tricou.*l\/s|tricou.*maneca lunga|tricouri.*maneca lunga/, 'M11 3L4 7 1 18 7 20 10 12V29H22V12L25 20 31 18 28 7 21 3 M11 3Q16 10 21 3 M16 7V13'],
+ [/tricou.*l\/s|tricou.*maneca lunga|tricouri.*maneca lunga/, 'M11 3L4 6 1 26 7 28 10 14V29H22V14L25 28 31 26 28 6 21 3 M11 3Q16 10 21 3 M2 23L8 25 M24 25L30 23'],
  [/geci|geaca|softshell/, 'M11 3L4 7 1 19 7 21 10 13V29H22V13L25 21 31 19 28 7 21 3 M11 3L16 10 21 3 M16 10V29 M11 21H14 M18 21H21'],
  [/bluz.*trening|bluze sport/, 'M11 3L4 7 1 18 7 20 10 12V29H22V12L25 20 31 18 28 7 21 3 M11 3Q16 10 21 3 M16 7V29 M10 26H22'],
  [/bluze.*elegante|bluze femei poly/, 'M11 3L4 7 1 17 7 20 10 12 8 29H24L22 12 25 20 31 17 28 7 21 3 M11 3L16 12 21 3 M16 12V29'],
  [/imbracaminte sport|^sport/, 'M4 3H13L16 7 19 3H28L31 12 25 15 23 10V18H9V10L7 15 1 12Z M10 21H22L24 30H18L16 24 14 30H8Z'],
 
+ [/bluz.*polar|polar.*bluz/, 'M11 3L4 6 1 25 7 27 10 15V29H22V15L25 27 31 25 28 6 21 3 M11 3L16 7 21 3 M16 7V15 M13 15H19 M10 26H22'],
  [/halat|bathrobe/, 'M10 3L4 6 1 17 6 19 9 12 7 29H25L23 12 26 19 31 17 28 6 22 3 16 13Z M9 20H23 M16 20V29'],
  [/pantalon|blugi|jeans|colant|bermud|shorts|capri/, 'M8 3H24L26 29H18L16 13 14 29H6Z M8 7H24 M16 7V13'],
  [/fusta/, 'M11 3H21L28 28H4Z M10 7H22 M13 9L10 26 M19 9L22 26'],
@@ -368,7 +395,7 @@ function clothingIcon(name,description){
  const path=match?match[1]:'M11 3L4 7 1 13 8 17 10 12V29H22V12L24 17 31 13 28 7 21 3 M11 3Q16 10 21 3';
  return `<svg class="product-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
 }
-function renderRows(items){Object.values(categoryTables).forEach(table=>table.innerHTML="");let missingCategory=0;items.filter(item=>isActive(getValue(item,["aktiv","active"]))).forEach(item=>{const termek=getValue(item,["ro produs","produs"]),leiras=getValue(item,["ro descriere","descriere"]),arBala=getValue(item,["preț/balot","pret/balot","preț balot","pret balot"]),arKg=getValue(item,["preț/kg","pret/kg","preț kg","pret kg"]),oldPrice=getValue(item,["régi ár ron","regi ar ron"]);if(!termek&&!leiras)return;const kg=getValue(item,["kg"]),category=categoryOf(getValue(item,["kategoria","kategória","category"]));if(!category){missingCategory++;return}const promo=category==="promo",old=priceNumber(oldPrice),current=priceNumber(arBala),validDiscount=promo&&Number.isFinite(old)&&Number.isFinite(current)&&old>current&&current>=0,percentage=validDiscount?Math.round((old-current)/old*100):0;const video=youtubeId(getValue(item,["video","videó","youtube","video url"]));const tr=document.createElement("tr");tr.className="product-row"+(promo?" promo-row":"");tr.dataset.search=`${termek} ${leiras}`.toLocaleLowerCase();tr.innerHTML=`<td data-label="Produs" class="product-name"><span class="product-title">${clothingIcon(termek,leiras)}<span class="product-title-text">${escapeHTML(termek)}</span></span>${promo?'<span class="promo-tag">PROMO</span>':''}${video?`<button class="video-button" type="button" data-video-id="${video}" aria-label="Vezi video pentru ${escapeHTML(termek)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> VEZI VIDEO</button>`:""}</td><td data-label="Descriere">${escapeHTML(leiras)}</td><td data-label="Kg">${escapeHTML(kg)}</td><td data-label="Preț/balot" class="price ${promo?'promo-price':''}">${validDiscount?`<span class="old-price">${escapeHTML(oldPrice)} RON</span>`:""}<span class="current-price">${escapeHTML(arBala)}${kg?`<span class="mobile-weight"> (${escapeHTML(kg)} kg)</span>`:""}</span>${validDiscount?`<span class="discount">−${percentage}%</span>`:""}</td><td data-label="Preț/kg" class="price">${escapeHTML(arKg)}</td>`;categoryTables[category].appendChild(tr)});window.missingCategory=missingCategory;
+function renderRows(items){Object.values(categoryTables).forEach(table=>table.innerHTML="");let missingCategory=0;items.filter(item=>isActive(getValue(item,["aktiv","active"]))).forEach(item=>{const termek=getValue(item,["ro produs","produs"]),leiras=getValue(item,["ro descriere","descriere"]),arBala=getValue(item,["preț/balot","pret/balot","preț balot","pret balot"]),arKg=getValue(item,["preț/kg","pret/kg","preț kg","pret kg"]),oldPrice=getValue(item,["régi ár ron","regi ar ron"]);if(!termek&&!leiras)return;const kg=getValue(item,["kg"]),category=categoryOf(getValue(item,["kategoria","kategória","category"]));if(!category){missingCategory++;return}const promo=category==="promo",old=priceNumber(oldPrice),current=priceNumber(arBala),validDiscount=promo&&Number.isFinite(old)&&Number.isFinite(current)&&old>current&&current>=0,percentage=validDiscount?Math.round((old-current)/old*100):0;const video=youtubeId(getValue(item,["video","videó","youtube","video url"]));const tr=document.createElement("tr");tr.className="product-row"+(promo?" promo-row":"");tr.dataset.search=`${termek} ${leiras}`.toLocaleLowerCase();tr.innerHTML=`<td data-label="Produs" class="product-name"><span class="product-title">${clothingIcon(termek,leiras)}<span class="product-title-text">${escapeHTML(termek)}</span></span>${promo?'<span class="promo-tag">PROMO</span>':''}${video?`<button class="video-button" type="button" data-video-id="${video}" aria-label="Vezi video pentru ${escapeHTML(termek)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> VEZI VIDEO</button>`:""}</td><td data-label="Descriere">${escapeHTML(leiras)}</td><td data-label="Kg">${escapeHTML(kg)}</td><td data-label="Preț/balot" class="price ${promo?'promo-price':''}">${validDiscount?`<span class="old-price">${escapeHTML(oldPrice)} RON</span>`:""}<span class="current-price">${escapeHTML(arBala)}${kg?`<span class="mobile-weight"> (${escapeHTML(kg)} kg)</span>`:""}</span>${validDiscount?`<span class="desktop-old">${escapeHTML(oldPrice)} RON</span><span class="discount">−${percentage}%</span>`:""}</td><td data-label="Preț/kg" class="price">${escapeHTML(arKg)}</td>`;categoryTables[category].appendChild(tr)});window.missingCategory=missingCategory;
 const rank={winter:Infinity,summer:Infinity};
 items.filter(item=>isActive(getValue(item,["aktiv","active"]))).forEach((item,i)=>{
   const k=categoryOf(getValue(item,["kategoria","kategória","category"]));
